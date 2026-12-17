@@ -1,0 +1,115 @@
+{
+  "info": {
+    "name": "EduTrack — учебные проверки API",
+    "description": "Регрессионный набор этапа 4 (раздел 4.4): 3 запроса, 9 проверок. Пока системы нет, запросы идут на открытое учебное API jsonplaceholder.typicode.com; каждый запрос — аналог запроса EduTrack (GET /api/dashboard, список студентов, POST /api/bookings).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET /posts/1 (аналог GET /api/dashboard, NFR-01)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Статус 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Поле id равно 1\", () => pm.expect(pm.response.json().id).to.eql(1));",
+              "pm.test(\"Ответ быстрее 1500 мс\", () => pm.expect(pm.response.responseTime).to.be.below(1500));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. GET /users (аналог списка студентов, US-10)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Статус 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"В массиве 10 записей\", () => pm.expect(pm.response.json()).to.have.lengthOf(10));",
+              "pm.test(\"У каждой записи есть email\", () => pm.response.json().forEach(u => pm.expect(u).to.have.property(\"email\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. POST /posts (аналог POST /api/bookings, US-04)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Запись к ментору\",\n  \"body\": \"Слот 14:00-15:00\",\n  \"userId\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Статус 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"В ответе есть id\", () => pm.expect(pm.response.json()).to.have.property(\"id\"));",
+              "pm.test(\"title совпадает с отправленным\", () => pm.expect(pm.response.json().title).to.eql(JSON.parse(pm.request.body.raw).title));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

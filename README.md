@@ -3,7 +3,7 @@
 Платформа мониторинга успеваемости и менторства: дашборд GPA и зоны риска, календарь дедлайнов с Telegram-уведомлениями, запись к ментору, чат с преподавателем.
 
 **Дисциплина:** Software Engineering 7224A · Университет Пучон в Ташкенте · 2026/2027
-**Команда №12**
+**Команда №2**
 
 ## Состав команды
 | Участник | Роли |
@@ -22,6 +22,7 @@
 
 ## Ссылки
 - Доска задач (Trello): https://trello.com/invite/b/6ad3446d567f407f10e09342/ATTI9d857b923815f2ae9b32408c8fe8d6b898D37E0C/🚀-edutrack-доска-разработки-веб-сервиса
+- Прототип (Figma): https://www.figma.com/design/IbfTnNeKhkbf3edJmMWbZz/EduTrack
 - Google Drive: https://drive.google.com/drive/folders/1BRzMNHvPz1VD4yh6P7OkeHzw1hH4zuC2?usp=sharing
 
 ## Правила работы
